@@ -1,0 +1,25 @@
+<div class="example-wrapper">
+  <div>
+    <span class="button-group">
+      <button (click)="saveState()">Save State</button>
+      <button (click)="reloadGrid()">Recreate Grid with No State</button>
+      <button (click)="setState()">Set State</button>
+      <button (click)="printState()">Print State</button>
+    </span>
+  </div>
+  @if (gridVisible()) {
+    <ag-grid-angular
+      style="width: 100%; height: 100%;"
+      [columnDefs]="columnDefs"
+      [defaultColDef]="defaultColDef"
+      [sideBar]="true"
+      [pagination]="true"
+      [rowSelection]="rowSelection"
+      [suppressColumnMoveAnimation]="true"
+      [rowData]="rowData"
+      [gridOptions]="gridOptions"
+      (stateUpdated)="onStateUpdated($event)"
+      (gridReady)="onGridReady($event)"
+    />
+  }
+</div>

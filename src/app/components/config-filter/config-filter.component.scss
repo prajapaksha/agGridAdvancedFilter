@@ -1,0 +1,81 @@
+/* Styles for Config Filter Component */
+:host {
+  display: block;
+  padding: 1rem;
+  height: 100vh;
+}
+
+.wrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.example-header {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background-color: #f5f5f5;
+  border-radius: 4px;
+}
+
+.example-header h2 {
+  color: #333;
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+}
+
+.example-header p {
+  color: #666;
+  margin: 0 0 1rem 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.advanced-filter-parent {
+  border: 2px dashed #ccc;
+  border-radius: 4px;
+  padding: 1rem;
+  min-height: 60px;
+  background-color: #fafafa;
+  position: relative;
+  transition: border-color 0.2s ease;
+}
+
+.advanced-filter-parent:empty::before {
+  content: "Advanced Filter will appear here when grid is ready";
+  color: #999;
+  font-style: italic;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+
+.advanced-filter-parent:not(:empty) {
+  border-color: #007acc;
+  background-color: #fff;
+}
+
+ag-grid-angular {
+  flex: 1;
+  display: block;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .example-header {
+    padding: 0.75rem;
+  }
+  
+  .example-header h2 {
+    font-size: 1.25rem;
+  }
+  
+  .advanced-filter-parent:empty::before {
+    font-size: 0.8rem;
+    white-space: normal;
+    text-align: center;
+    width: 80%;
+  }
+}

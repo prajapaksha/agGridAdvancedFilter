@@ -1,0 +1,23 @@
+<div id="wrapper" class="example-wrapper">
+  <div class="example-header">
+    <div id="advancedFilterParent" class="parent"></div>
+    <button id="advancedFilterBuilderButton" (click)="showBuilder()">
+      Advanced Filter Builder
+    </button>
+    <i id="advancedFilterIcon" class="fa fa-filter filter-icon"></i>
+  </div>
+  <ag-grid-angular
+    style="width: 100%; height: 600px;"
+    class="ag-theme-alpine"
+    [advancedFilterBuilderParams]="advancedFilterBuilderParams"
+    [columnDefs]="columnDefs"
+    [defaultColDef]="defaultColDef"
+    [enableAdvancedFilter]="true"
+    [popupParent]="popupParent"
+    [initialState]="initialState"
+    [rowData]="rowData"
+    (advancedFilterBuilderVisibleChanged)="onAdvancedFilterBuilderVisibleChanged($event)"
+    (filterChanged)="onFilterChanged()"
+    (gridReady)="onGridReady($event)"
+  />
+</div>
